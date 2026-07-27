@@ -630,4 +630,17 @@ body.eqb-modal-open {
   .eqb-field-row--3 {
     grid-template-columns: 1fr 1fr;
   }
+
+  /* iOS Safari zoom khi focus nếu font < 16px */
+  .eqb-field__input,
+  .eqb-popup-wrap input.eqb-field__input,
+  .eqb-popup-wrap select.eqb-field__input,
+  .eqb-popup-wrap textarea.eqb-field__input,
+  .eqb-field__textarea,
+  .eqb-popup-wrap textarea.eqb-field__textarea,
+  .eqb-qty__input,
+  .eqb-popup-wrap input.eqb-qty__input,
+  .eqb-variations__table select {
+    font-size: 16px;
+  }
 }
