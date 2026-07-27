@@ -137,7 +137,7 @@ $captcha_enabled  = EQB_Captcha::is_enabled();
 				</div>
 
 				<div class="eqb-field">
-					<textarea name="note" class="eqb-field__input eqb-field__textarea" rows="3"
+					<textarea name="note" class="eqb-field__input eqb-field__textarea" rows="2"
 						placeholder="<?php esc_attr_e('Ghi chú đơn hàng (Không bắt buộc)', 'echbay-quick-buy'); ?>"
 						aria-label="<?php esc_attr_e('Ghi chú đơn hàng', 'echbay-quick-buy'); ?>"></textarea>
 				</div>
