@@ -240,7 +240,8 @@ class EQB_Updater {
 		}
 
 		$plugin_slug = self::plugin_slug();
-		$main_file   = trailingslashit( $source ) . basename( EQB_BASENAME );
+		$source      = trailingslashit( $source );
+		$main_file   = $source . basename( EQB_BASENAME );
 
 		if ( ! $wp_filesystem->exists( $main_file ) ) {
 			return new WP_Error(
@@ -249,7 +250,9 @@ class EQB_Updater {
 			);
 		}
 
-		if ( basename( $source ) === $plugin_slug ) {
+		// WP Plugin_Upgrader::check_package() gắn '*.php' trực tiếp vào $source —
+		// phải có trailing slash, nếu không glob sai → incompatible_archive_no_plugins.
+		if ( basename( untrailingslashit( $source ) ) === $plugin_slug ) {
 			return $source;
 		}
 
@@ -263,8 +266,14 @@ class EQB_Updater {
 		if ( is_wp_error( $moved ) ) {
 			return $moved;
 		}
+		if ( ! $moved ) {
+			return new WP_Error(
+				'eqb_rename_failed',
+				__( 'Không đổi được tên thư mục gói cập nhật.', 'echbay-quick-buy' )
+			);
+		}
 
-		return $new_source;
+		return trailingslashit( $new_source );
 	}
 
 	/**
