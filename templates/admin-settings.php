@@ -44,6 +44,24 @@ if ( ! function_exists( 'eqb_admin_password_field' ) ) {
 	.eqb-password-toggle {
 		flex-shrink: 0;
 	}
+	.eqb-color-field {
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+		flex-wrap: wrap;
+	}
+	.eqb-color-field .eqb-color-text {
+		max-width: 9em;
+	}
+	.eqb-color-field .eqb-color-swatch {
+		width: 2.2em;
+		height: 2.2em;
+		padding: 0;
+		border: 1px solid #8c8f94;
+		border-radius: 4px;
+		background: #fff;
+		cursor: pointer;
+	}
 </style>
 <div class="wrap">
 	<h1><?php esc_html_e( 'Echbay Quick Buy', 'echbay-quick-buy' ); ?></h1>
@@ -90,6 +108,89 @@ if ( ! function_exists( 'eqb_admin_password_field' ) ) {
 			<tr>
 				<th scope="row"><label for="eqb-error"><?php esc_html_e( 'Thông báo lỗi', 'echbay-quick-buy' ); ?></label></th>
 				<td><textarea class="large-text" rows="2" id="eqb-error" name="<?php echo esc_attr( $key ); ?>[error_message]"><?php echo esc_textarea( $options['error_message'] ); ?></textarea></td>
+			</tr>
+			<tr>
+				<th scope="row"><?php esc_html_e( 'Thanh hành động cố định', 'echbay-quick-buy' ); ?></th>
+				<td>
+					<label>
+						<input type="checkbox" name="<?php echo esc_attr( $key ); ?>[sticky_bar]" value="1" <?php checked( '1', $options['sticky_bar'] ); ?>>
+						<?php esc_html_e( 'Hiển thị thanh Chat / Thêm giỏ / Mua ngay dưới cùng trang sản phẩm', 'echbay-quick-buy' ); ?>
+					</label>
+					<p class="description"><?php esc_html_e( 'Mặc định bật. Thanh căn giữa, max-width 555px — dùng chung mobile và desktop.', 'echbay-quick-buy' ); ?></p>
+					<p style="margin-top:10px;">
+						<label for="eqb-chat-url"><?php esc_html_e( 'URL Chat ngay', 'echbay-quick-buy' ); ?></label><br>
+						<input type="url" class="regular-text" id="eqb-chat-url" name="<?php echo esc_attr( $key ); ?>[chat_url]" value="<?php echo esc_attr( $options['chat_url'] ); ?>" placeholder="https://zalo.me/...">
+					</p>
+					<p class="description"><?php esc_html_e( 'Zalo, Facebook, Telegram, trang liên hệ… Có URL thì hiện nút Chat ngay; để trống thì ẩn nút.', 'echbay-quick-buy' ); ?></p>
+					<?php
+					$eqb_colors       = EQB_Settings::default_colors();
+					$color_buy        = isset( $options['color_buy'] ) ? (string) $options['color_buy'] : '';
+					$color_sticky     = isset( $options['color_sticky'] ) ? (string) $options['color_sticky'] : '';
+					$color_buy_swatch = $color_buy ? $color_buy : $eqb_colors['buy'];
+					$color_sticky_swatch = $color_sticky ? $color_sticky : $eqb_colors['sticky'];
+					?>
+					<p style="margin-top:14px;">
+						<label for="eqb-color-buy"><?php esc_html_e( 'Màu nút Mua ngay', 'echbay-quick-buy' ); ?></label><br>
+						<span class="eqb-color-field">
+							<input type="text"
+								class="regular-text eqb-color-text"
+								id="eqb-color-buy"
+								name="<?php echo esc_attr( $key ); ?>[color_buy]"
+								value="<?php echo esc_attr( $color_buy ); ?>"
+								placeholder="<?php echo esc_attr( $eqb_colors['buy'] ); ?>"
+								pattern="^#([A-Fa-f0-9]{3}|[A-Fa-f0-9]{6})$"
+								autocomplete="off">
+							<input type="color"
+								class="eqb-color-swatch"
+								value="<?php echo esc_attr( $color_buy_swatch ); ?>"
+								data-target="eqb-color-buy"
+								aria-label="<?php esc_attr_e( 'Chọn màu nút Mua ngay', 'echbay-quick-buy' ); ?>">
+							<button type="button" class="button eqb-color-reset" data-target="eqb-color-buy" data-default="<?php echo esc_attr( $eqb_colors['buy'] ); ?>">
+								<?php esc_html_e( 'Mặc định', 'echbay-quick-buy' ); ?>
+							</button>
+						</span>
+					</p>
+					<p class="description">
+						<?php
+						printf(
+							/* translators: 1: start hex, 2: end hex */
+							esc_html__( 'Để trống = gradient mặc định %1$s → %2$s (áp dụng cả nút Mua ngay thường và trên thanh cố định).', 'echbay-quick-buy' ),
+							esc_html( $eqb_colors['buy'] ),
+							esc_html( $eqb_colors['buy_end'] )
+						);
+						?>
+					</p>
+					<p style="margin-top:10px;">
+						<label for="eqb-color-sticky"><?php esc_html_e( 'Màu vùng Chat / Giỏ hàng', 'echbay-quick-buy' ); ?></label><br>
+						<span class="eqb-color-field">
+							<input type="text"
+								class="regular-text eqb-color-text"
+								id="eqb-color-sticky"
+								name="<?php echo esc_attr( $key ); ?>[color_sticky]"
+								value="<?php echo esc_attr( $color_sticky ); ?>"
+								placeholder="<?php echo esc_attr( $eqb_colors['sticky'] ); ?>"
+								pattern="^#([A-Fa-f0-9]{3}|[A-Fa-f0-9]{6})$"
+								autocomplete="off">
+							<input type="color"
+								class="eqb-color-swatch"
+								value="<?php echo esc_attr( $color_sticky_swatch ); ?>"
+								data-target="eqb-color-sticky"
+								aria-label="<?php esc_attr_e( 'Chọn màu vùng Chat / Giỏ', 'echbay-quick-buy' ); ?>">
+							<button type="button" class="button eqb-color-reset" data-target="eqb-color-sticky" data-default="<?php echo esc_attr( $eqb_colors['sticky'] ); ?>">
+								<?php esc_html_e( 'Mặc định', 'echbay-quick-buy' ); ?>
+							</button>
+						</span>
+					</p>
+					<p class="description">
+						<?php
+						printf(
+							/* translators: %s: default hex color */
+							esc_html__( 'Để trống = màu mặc định %s.', 'echbay-quick-buy' ),
+							esc_html( $eqb_colors['sticky'] )
+						);
+						?>
+					</p>
+				</td>
 			</tr>
 			<tr>
 				<th scope="row"><?php esc_html_e( 'Chuyển trang cảm ơn', 'echbay-quick-buy' ); ?></th>
@@ -300,6 +401,51 @@ if ( ! function_exists( 'eqb_admin_password_field' ) ) {
 						isHidden ? button.getAttribute('data-hide-label') : button.getAttribute('data-show-label')
 					);
 					button.textContent = isHidden ? button.getAttribute('data-hide-label') : button.getAttribute('data-show-label');
+				});
+			});
+
+			function normalizeHex(value) {
+				value = (value || '').trim();
+				if (!value) {
+					return '';
+				}
+				if (value.charAt(0) !== '#') {
+					value = '#' + value;
+				}
+				if (/^#([A-Fa-f0-9]{3})$/.test(value)) {
+					value = '#' + value.charAt(1) + value.charAt(1) + value.charAt(2) + value.charAt(2) + value.charAt(3) + value.charAt(3);
+				}
+				return /^#([A-Fa-f0-9]{6})$/.test(value) ? value.toLowerCase() : '';
+			}
+
+			document.querySelectorAll('.eqb-color-swatch').forEach(function (swatch) {
+				var text = document.getElementById(swatch.getAttribute('data-target'));
+				if (!text) {
+					return;
+				}
+				swatch.addEventListener('input', function () {
+					text.value = swatch.value;
+				});
+				text.addEventListener('input', function () {
+					var hex = normalizeHex(text.value);
+					if (hex) {
+						swatch.value = hex;
+					}
+				});
+			});
+
+			document.querySelectorAll('.eqb-color-reset').forEach(function (button) {
+				button.addEventListener('click', function () {
+					var id = button.getAttribute('data-target');
+					var def = button.getAttribute('data-default') || '';
+					var text = document.getElementById(id);
+					var swatch = document.querySelector('.eqb-color-swatch[data-target="' + id + '"]');
+					if (text) {
+						text.value = '';
+					}
+					if (swatch && def) {
+						swatch.value = def;
+					}
 				});
 			});
 		})();

@@ -1,4 +1,11 @@
-/* Nút Mua ngay */
+/* Nút Mua ngay — màu mặc định; ghi đè bằng --eqb-color-buy khi admin cấu hình */
+.eqb-sticky-bar__btn--buy,
+.eqb-buy-btn {
+  background: linear-gradient(90deg,
+      var(--eqb-color-buy, #ff9800),
+      var(--eqb-color-buy-end, #f57c00));
+}
+
 .eqb-buy-btn {
   display: block;
   width: 100%;
@@ -6,7 +13,6 @@
   padding: 14px 16px;
   border: 0;
   border-radius: 4px;
-  background: linear-gradient(90deg, #ff9800, #f57c00);
   color: #fff;
   cursor: pointer;
   text-align: center;
@@ -643,4 +649,117 @@ body.eqb-modal-open {
   .eqb-variations__table select {
     font-size: 16px;
   }
+}
+
+/* Thanh hành động cố định (Chat / Giỏ / Mua ngay) */
+.eqb-sticky-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 99990;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+  padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  box-sizing: border-box;
+}
+
+.eqb-sticky-bar__inner {
+  pointer-events: auto;
+  display: flex;
+  width: 100%;
+  max-width: 555px;
+  min-height: 56px;
+  overflow: hidden;
+  box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.18);
+}
+
+.eqb-sticky-bar__actions {
+  display: flex;
+  flex: 1 1 50%;
+  min-width: 0;
+  background: var(--eqb-color-sticky, var(--primary-color, #009688));
+}
+
+.eqb-sticky-bar__actions--no-chat .eqb-sticky-bar__btn--cart {
+  flex: 1;
+}
+
+.eqb-sticky-bar__btn {
+  appearance: none;
+  -webkit-appearance: none;
+  border: 0;
+  margin: 0;
+  padding: 8px 6px;
+  color: #fff;
+  cursor: pointer;
+  text-decoration: none;
+  text-align: center;
+  font-family: inherit;
+  line-height: 1.2;
+  box-sizing: border-box;
+}
+
+.eqb-sticky-bar__btn:hover,
+.eqb-sticky-bar__btn:focus {
+  color: #fff;
+  text-decoration: none;
+  opacity: 0.92;
+}
+
+.eqb-sticky-bar__btn--chat,
+.eqb-sticky-bar__btn--cart {
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-width: 0;
+  background: transparent;
+}
+
+.eqb-sticky-bar__btn--chat {
+  border-right: 1px solid rgba(0, 0, 0, 0.18);
+}
+
+.eqb-sticky-bar__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
+}
+
+.eqb-sticky-bar__label {
+  display: block;
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+  padding: 0 2px;
+}
+
+.eqb-sticky-bar__btn--buy {
+  flex: 1 1 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+}
+
+.eqb-sticky-bar__buy-text {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+body.eqb-has-sticky-bar {
+  padding-bottom: 64px;
+}
+
+body.eqb-modal-open .eqb-sticky-bar {
+  visibility: hidden;
 }

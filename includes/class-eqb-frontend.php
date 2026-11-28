@@ -14,29 +14,94 @@ class EQB_Frontend {
 
 		add_action( 'woocommerce_after_add_to_cart_form', array( __CLASS__, 'render_button' ), 15 );
 		add_action( 'wp_enqueue_scripts', array( __CLASS__, 'enqueue_assets' ) );
+		add_filter( 'body_class', array( __CLASS__, 'body_class' ) );
 		add_action( 'wp_footer', array( __CLASS__, 'render_popup_shell' ) );
+		add_action( 'wp_footer', array( __CLASS__, 'render_sticky_bar' ), 20 );
 	}
 
-	public static function render_button() {
+	public static function body_class( $classes ) {
+		if ( EQB_Settings::is_sticky_bar_enabled() && self::get_eligible_product() ) {
+			$classes[] = 'eqb-has-sticky-bar';
+		}
+		return $classes;
+	}
+
+	/**
+	 * Whether the current product can show Quick Buy UI.
+	 *
+	 * @return WC_Product|null
+	 */
+	private static function get_eligible_product() {
 		if ( ! is_product() ) {
-			return;
+			return null;
 		}
 
 		global $product;
 		if ( ! $product || ! is_a( $product, 'WC_Product' ) ) {
-			return;
+			$product = wc_get_product( get_queried_object_id() );
+		}
+
+		if ( ! $product || ! is_a( $product, 'WC_Product' ) ) {
+			return null;
 		}
 
 		if ( ! $product->is_purchasable() || ! $product->is_in_stock() ) {
-			return;
+			return null;
 		}
 
 		if ( ! $product->is_type( 'simple' ) && ! $product->is_type( 'variable' ) ) {
+			return null;
+		}
+
+		return $product;
+	}
+
+	public static function render_button() {
+		$product = self::get_eligible_product();
+		if ( ! $product ) {
 			return;
 		}
 
 		$options = EQB_Settings::get_all();
 		include EQB_PATH . 'templates/button.php';
+	}
+
+	public static function render_sticky_bar() {
+		if ( ! EQB_Settings::is_sticky_bar_enabled() ) {
+			return;
+		}
+
+		$product = self::get_eligible_product();
+		if ( ! $product ) {
+			return;
+		}
+
+		$options = EQB_Settings::get_all();
+		include EQB_PATH . 'templates/sticky-bar.php';
+	}
+
+	/**
+	 * Inject CSS custom properties when admin set custom colors.
+	 */
+	private static function enqueue_color_overrides() {
+		$vars = array();
+
+		$color_buy = EQB_Settings::sanitize_color( EQB_Settings::get( 'color_buy', '' ) );
+		if ( $color_buy ) {
+			$vars[] = '--eqb-color-buy:' . $color_buy;
+			$vars[] = '--eqb-color-buy-end:' . $color_buy;
+		}
+
+		$color_sticky = EQB_Settings::sanitize_color( EQB_Settings::get( 'color_sticky', '' ) );
+		if ( $color_sticky ) {
+			$vars[] = '--eqb-color-sticky:' . $color_sticky;
+		}
+
+		if ( empty( $vars ) ) {
+			return;
+		}
+
+		wp_add_inline_style( 'eqb-quick-buy', ':root{' . implode( ';', $vars ) . ';}' );
 	}
 
 	public static function enqueue_assets() {
@@ -55,6 +120,8 @@ class EQB_Frontend {
 			array(),
 			EQB_VERSION
 		);
+
+		self::enqueue_color_overrides();
 
 		$deps = array( 'jquery' );
 		if ( $product && is_a( $product, 'WC_Product' ) && $product->is_type( 'variable' ) ) {

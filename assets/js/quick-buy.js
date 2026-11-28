@@ -640,8 +640,7 @@
     });
   }
 
-  $(document).on("click", ".eqb-buy-btn", function () {
-    var productId = $(this).data("product-id");
+  function openQuickBuy(productId) {
     if (!productId) {
       return;
     }
@@ -677,5 +676,67 @@
       .always(function () {
         showLoading(false);
       });
+  }
+
+  function findAddToCartTarget() {
+    var selectors = [
+      "form.cart .single_add_to_cart_button",
+      ".single_add_to_cart_button",
+      "form.cart button[name='add-to-cart']",
+      "form.cart button[type='submit']",
+      ".product-info .single_add_to_cart_button",
+      ".cart-wrapper .single_add_to_cart_button",
+    ];
+
+    for (var i = 0; i < selectors.length; i++) {
+      var $el = $(selectors[i]).filter(":visible").first();
+      if ($el.length) {
+        return $el;
+      }
+    }
+
+    return $("form.cart").filter(":visible").first();
+  }
+
+  function scrollToAddToCart() {
+    var $target = findAddToCartTarget();
+    if (!$target.length) {
+      return;
+    }
+
+    var offset = $target.offset();
+    if (!offset) {
+      return;
+    }
+
+    var stickyH = $("#eqb-sticky-bar").outerHeight() || 0;
+    var top = Math.max(0, offset.top - stickyH - 24);
+
+    $("html, body").animate({ scrollTop: top }, 350, function () {
+      // Simple product: click add-to-cart when button is ready.
+      if (
+        $target.is("button, input, a") &&
+        !$target.is(":disabled") &&
+        !$target.hasClass("disabled")
+      ) {
+        var $form = $target.closest("form.cart, form.variations_form");
+        if ($form.hasClass("variations_form")) {
+          var $variationId = $form.find('input[name="variation_id"]');
+          if (!$variationId.length || !parseInt($variationId.val(), 10)) {
+            return;
+          }
+        }
+        $target.trigger("click");
+      }
+    });
+  }
+
+  $(document).on("click", "[data-eqb-quick-buy]", function () {
+    openQuickBuy($(this).data("product-id"));
+  });
+
+  $(document).on("click", "[data-eqb-sticky-cart]", function (e) {
+    e.preventDefault();
+    scrollToAddToCart();
   });
 })(jQuery);

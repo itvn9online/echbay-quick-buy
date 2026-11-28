@@ -39,6 +39,10 @@ class EQB_Settings {
 			'phone_notice'      => 'Bạn vui lòng nhập đúng số điện thoại để chúng tôi sẽ gọi xác nhận đơn hàng trước khi giao hàng. Xin cảm ơn!',
 			'success_message'   => 'Đặt hàng thành công! Mã đơn: %order_id%',
 			'error_message'     => 'Đặt hàng thất bại, vui lòng thử lại.',
+			'sticky_bar'        => '1',
+			'chat_url'          => '',
+			'color_buy'         => '',
+			'color_sticky'      => '',
 			'redirect_thankyou' => '1',
 			'checkout_vn_form'  => '1',
 			'address_optional'  => '1',
@@ -71,6 +75,39 @@ class EQB_Settings {
 
 	public static function is_enabled() {
 		return '1' === (string) self::get( 'enable', '1' );
+	}
+
+	public static function is_sticky_bar_enabled() {
+		return '1' === (string) self::get( 'sticky_bar', '1' );
+	}
+
+	/**
+	 * Default hardcoded colors (CSS fallbacks).
+	 *
+	 * @return array{buy:string,buy_end:string,sticky:string}
+	 */
+	public static function default_colors() {
+		return array(
+			'buy'     => '#ff9800',
+			'buy_end' => '#f57c00',
+			'sticky'  => '#009688',
+		);
+	}
+
+	/**
+	 * @param string $value Raw color input.
+	 * @return string Sanitized hex or empty string.
+	 */
+	public static function sanitize_color( $value ) {
+		$value = trim( (string) $value );
+		if ( '' === $value ) {
+			return '';
+		}
+		if ( '#' !== $value[0] ) {
+			$value = '#' . $value;
+		}
+		$sanitized = sanitize_hex_color( $value );
+		return $sanitized ? $sanitized : '';
 	}
 
 	public static function is_address_optional() {
@@ -113,7 +150,7 @@ class EQB_Settings {
 
 		$out     = self::get_all();
 		$texts   = array( 'button_title', 'button_subtitle', 'popup_prefix', 'phone_notice', 'success_message', 'error_message' );
-		$checks  = array( 'enable', 'redirect_thankyou', 'checkout_vn_form', 'address_optional', 'cancel_no_address', 'email_optional', 'debug_order_note' );
+		$checks  = array( 'enable', 'sticky_bar', 'redirect_thankyou', 'checkout_vn_form', 'address_optional', 'cancel_no_address', 'email_optional', 'debug_order_note' );
 
 		foreach ( $checks as $key ) {
 			$out[ $key ] = ! empty( $input[ $key ] ) ? '1' : '0';
@@ -124,6 +161,13 @@ class EQB_Settings {
 				$out[ $key ] = sanitize_text_field( wp_unslash( $input[ $key ] ) );
 			}
 		}
+
+		if ( isset( $input['chat_url'] ) ) {
+			$out['chat_url'] = esc_url_raw( wp_unslash( $input['chat_url'] ) );
+		}
+
+		$out['color_buy']    = isset( $input['color_buy'] ) ? self::sanitize_color( wp_unslash( $input['color_buy'] ) ) : '';
+		$out['color_sticky'] = isset( $input['color_sticky'] ) ? self::sanitize_color( wp_unslash( $input['color_sticky'] ) ) : '';
 
 		if ( isset( $input['phone_notice'] ) ) {
 			$out['phone_notice'] = sanitize_textarea_field( wp_unslash( $input['phone_notice'] ) );
