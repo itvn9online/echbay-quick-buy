@@ -4,7 +4,7 @@ Tags: woocommerce, quick buy, mua nhanh, cod
 Requires at least: 6.0
 Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 1.1.26
+Stable tag: 1.1.27
 License: GPLv2 or later
 
 Nút Mua ngay trên trang sản phẩm WooCommerce — popup đặt hàng nhanh qua AJAX.
@@ -18,6 +18,10 @@ Phase 2: biến thể, địa chỉ 2 cấp (Tỉnh → Phường/Xã), chọn p
 Upload thư mục vào wp-content/plugins/ và kích hoạt. Cần WooCommerce. Bảng địa chỉ import tự động lúc activate.
 
 == Changelog ==
+
+= 1.1.27 =
+* Cài đặt màu: thêm chế độ chữ Light | Dark cho nút Mua ngay và vùng Chat/Giỏ (tương phản khi đổi nền sáng).
+* Sticky bar: nhãn Mua ngay dùng chung Dòng 1 nút; thêm tùy chỉnh nhãn Chat ngay và Thêm vào Giỏ hàng.
 
 = 1.1.26 =
 * Hạ z-index sticky bar (99990 → 998) để tránh đè UI theme/plugin khác.

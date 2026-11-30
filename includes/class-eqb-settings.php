@@ -41,8 +41,12 @@ class EQB_Settings {
 			'error_message'     => 'Đặt hàng thất bại, vui lòng thử lại.',
 			'sticky_bar'        => '1',
 			'chat_url'          => '',
+			'chat_label'        => 'Chat ngay',
+			'cart_label'        => 'Thêm vào Giỏ hàng',
 			'color_buy'         => '',
 			'color_sticky'      => '',
+			'text_buy'          => 'light',
+			'text_sticky'       => 'light',
 			'redirect_thankyou' => '1',
 			'checkout_vn_form'  => '1',
 			'address_optional'  => '1',
@@ -110,6 +114,25 @@ class EQB_Settings {
 		return $sanitized ? $sanitized : '';
 	}
 
+	/**
+	 * @param string $value light|dark.
+	 * @return string
+	 */
+	public static function sanitize_text_mode( $value ) {
+		$value = sanitize_text_field( (string) $value );
+		return in_array( $value, array( 'light', 'dark' ), true ) ? $value : 'light';
+	}
+
+	/**
+	 * Resolve Light/Dark text mode to hex for CSS.
+	 *
+	 * @param string $mode light|dark.
+	 * @return string
+	 */
+	public static function text_mode_color( $mode ) {
+		return 'dark' === self::sanitize_text_mode( $mode ) ? '#212121' : '#ffffff';
+	}
+
 	public static function is_address_optional() {
 		return '1' === (string) self::get( 'address_optional', '1' );
 	}
@@ -149,7 +172,7 @@ class EQB_Settings {
 		}
 
 		$out     = self::get_all();
-		$texts   = array( 'button_title', 'button_subtitle', 'popup_prefix', 'phone_notice', 'success_message', 'error_message' );
+		$texts   = array( 'button_title', 'button_subtitle', 'popup_prefix', 'phone_notice', 'success_message', 'error_message', 'chat_label', 'cart_label' );
 		$checks  = array( 'enable', 'sticky_bar', 'redirect_thankyou', 'checkout_vn_form', 'address_optional', 'cancel_no_address', 'email_optional', 'debug_order_note' );
 
 		foreach ( $checks as $key ) {
@@ -168,6 +191,8 @@ class EQB_Settings {
 
 		$out['color_buy']    = isset( $input['color_buy'] ) ? self::sanitize_color( wp_unslash( $input['color_buy'] ) ) : '';
 		$out['color_sticky'] = isset( $input['color_sticky'] ) ? self::sanitize_color( wp_unslash( $input['color_sticky'] ) ) : '';
+		$out['text_buy']     = isset( $input['text_buy'] ) ? self::sanitize_text_mode( wp_unslash( $input['text_buy'] ) ) : 'light';
+		$out['text_sticky']  = isset( $input['text_sticky'] ) ? self::sanitize_text_mode( wp_unslash( $input['text_sticky'] ) ) : 'light';
 
 		if ( isset( $input['phone_notice'] ) ) {
 			$out['phone_notice'] = sanitize_textarea_field( wp_unslash( $input['phone_notice'] ) );

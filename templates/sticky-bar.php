@@ -19,7 +19,7 @@ $product_id = $product->get_id();
 							<path d="M15.5 18.5c2.8 0 5-1.7 5-4s-2.2-4-5-4c-2.8 0-5 1.7-5 4 0 1.1.5 2.1 1.4 2.8L11 19.5l2.2-1.2c.7.1 1.5.2 2.3.2z"/>
 						</svg>
 					</span>
-					<span class="eqb-sticky-bar__label"><?php esc_html_e( 'Chat ngay', 'echbay-quick-buy' ); ?></span>
+					<span class="eqb-sticky-bar__label"><?php echo esc_html( $options['chat_label'] ); ?></span>
 				</a>
 			<?php endif; ?>
 
@@ -34,7 +34,7 @@ $product_id = $product->get_id();
 						<path d="M12 8v5M9.5 10.5h5"/>
 					</svg>
 				</span>
-				<span class="eqb-sticky-bar__label"><?php esc_html_e( 'Thêm vào Giỏ hàng', 'echbay-quick-buy' ); ?></span>
+				<span class="eqb-sticky-bar__label"><?php echo esc_html( $options['cart_label'] ); ?></span>
 			</button>
 		</div>
 
@@ -42,7 +42,7 @@ $product_id = $product->get_id();
 			class="eqb-sticky-bar__btn eqb-sticky-bar__btn--buy"
 			data-eqb-quick-buy
 			data-product-id="<?php echo esc_attr( (string) $product_id ); ?>">
-			<span class="eqb-sticky-bar__buy-text"><?php esc_html_e( 'Mua ngay', 'echbay-quick-buy' ); ?></span>
+			<span class="eqb-sticky-bar__buy-text"><?php echo esc_html( $options['button_title'] ); ?></span>
 		</button>
 	</div>
 </div>

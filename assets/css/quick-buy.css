@@ -1,9 +1,11 @@
-/* Nút Mua ngay — màu mặc định; ghi đè bằng --eqb-color-buy khi admin cấu hình */
+/* Nút Mua ngay — màu mặc định; ghi đè bằng --eqb-color-buy / --eqb-text-buy khi admin cấu hình */
+.eqb-form__submit,
 .eqb-sticky-bar__btn--buy,
 .eqb-buy-btn {
   background: linear-gradient(90deg,
       var(--eqb-color-buy, #ff9800),
       var(--eqb-color-buy-end, #f57c00));
+  color: var(--eqb-text-buy, #fff);
 }
 
 .eqb-buy-btn {
@@ -13,7 +15,6 @@
   padding: 14px 16px;
   border: 0;
   border-radius: 4px;
-  color: #fff;
   cursor: pointer;
   text-align: center;
   line-height: 1.4;
@@ -27,7 +28,7 @@
   display: block;
   font-weight: 700;
   font-size: 16px;
-  text-transform: uppercase;
+  text-transform: none;
 }
 
 .eqb-buy-btn__sub {
@@ -437,11 +438,11 @@ body.eqb-modal-open {
   min-height: 0;
   border: 0;
   border-radius: 4px;
-  background: var(--primary-color, #2e7d32);
-  color: #fff;
+  /* background: var(--primary-color, #2e7d32); */
+  /* color từ --eqb-text-buy (cùng nhóm nút Mua ngay) */
   font-size: 14px;
   font-weight: 700;
-  text-transform: uppercase;
+  text-transform: none;
   cursor: pointer;
   line-height: 1.3;
   opacity: 0.8;
@@ -680,6 +681,10 @@ body.eqb-modal-open {
   flex: 1 1 50%;
   min-width: 0;
   background: var(--eqb-color-sticky, var(--primary-color, #009688));
+
+  button {
+    text-transform: none;
+  }
 }
 
 .eqb-sticky-bar__actions--no-chat .eqb-sticky-bar__btn--cart {
@@ -692,7 +697,6 @@ body.eqb-modal-open {
   border: 0;
   margin: 0;
   padding: 8px 6px;
-  color: #fff;
   cursor: pointer;
   text-decoration: none;
   text-align: center;
@@ -703,7 +707,6 @@ body.eqb-modal-open {
 
 .eqb-sticky-bar__btn:hover,
 .eqb-sticky-bar__btn:focus {
-  color: #fff;
   text-decoration: none;
   opacity: 0.92;
 }
@@ -718,6 +721,19 @@ body.eqb-modal-open {
   gap: 3px;
   min-width: 0;
   background: transparent;
+  color: var(--eqb-text-sticky, #fff);
+}
+
+.eqb-sticky-bar__btn--chat:hover,
+.eqb-sticky-bar__btn--chat:focus,
+.eqb-sticky-bar__btn--cart:hover,
+.eqb-sticky-bar__btn--cart:focus {
+  color: var(--eqb-text-sticky, #fff);
+}
+
+.eqb-sticky-bar__btn--buy:hover,
+.eqb-sticky-bar__btn--buy:focus {
+  color: var(--eqb-text-buy, #fff);
 }
 
 .eqb-sticky-bar__btn--chat {

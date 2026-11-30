@@ -81,7 +81,7 @@ class EQB_Frontend {
 	}
 
 	/**
-	 * Inject CSS custom properties when admin set custom colors.
+	 * Inject CSS custom properties when admin set custom colors / text mode.
 	 */
 	private static function enqueue_color_overrides() {
 		$vars = array();
@@ -95,6 +95,16 @@ class EQB_Frontend {
 		$color_sticky = EQB_Settings::sanitize_color( EQB_Settings::get( 'color_sticky', '' ) );
 		if ( $color_sticky ) {
 			$vars[] = '--eqb-color-sticky:' . $color_sticky;
+		}
+
+		$text_buy = EQB_Settings::sanitize_text_mode( EQB_Settings::get( 'text_buy', 'light' ) );
+		if ( 'dark' === $text_buy ) {
+			$vars[] = '--eqb-text-buy:' . EQB_Settings::text_mode_color( $text_buy );
+		}
+
+		$text_sticky = EQB_Settings::sanitize_text_mode( EQB_Settings::get( 'text_sticky', 'light' ) );
+		if ( 'dark' === $text_sticky ) {
+			$vars[] = '--eqb-text-sticky:' . EQB_Settings::text_mode_color( $text_sticky );
 		}
 
 		if ( empty( $vars ) ) {

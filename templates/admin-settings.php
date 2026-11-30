@@ -62,6 +62,21 @@ if ( ! function_exists( 'eqb_admin_password_field' ) ) {
 		background: #fff;
 		cursor: pointer;
 	}
+	.eqb-text-mode {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		margin-left: 4px;
+		white-space: nowrap;
+	}
+	.eqb-text-mode__label {
+		color: #50575e;
+	}
+	.eqb-text-mode__option {
+		display: inline-flex;
+		align-items: center;
+		gap: 3px;
+	}
 </style>
 <div class="wrap">
 	<h1><?php esc_html_e( 'Echbay Quick Buy', 'echbay-quick-buy' ); ?></h1>
@@ -122,11 +137,21 @@ if ( ! function_exists( 'eqb_admin_password_field' ) ) {
 						<input type="url" class="regular-text" id="eqb-chat-url" name="<?php echo esc_attr( $key ); ?>[chat_url]" value="<?php echo esc_attr( $options['chat_url'] ); ?>" placeholder="https://zalo.me/...">
 					</p>
 					<p class="description"><?php esc_html_e( 'Zalo, Facebook, Telegram, trang liên hệ… Có URL thì hiện nút Chat ngay; để trống thì ẩn nút.', 'echbay-quick-buy' ); ?></p>
+					<p style="margin-top:10px;">
+						<label for="eqb-chat-label"><?php esc_html_e( 'Nhãn nút Chat ngay', 'echbay-quick-buy' ); ?></label><br>
+						<input type="text" class="regular-text" id="eqb-chat-label" name="<?php echo esc_attr( $key ); ?>[chat_label]" value="<?php echo esc_attr( $options['chat_label'] ); ?>">
+					</p>
+					<p style="margin-top:10px;">
+						<label for="eqb-cart-label"><?php esc_html_e( 'Nhãn nút Thêm vào Giỏ hàng', 'echbay-quick-buy' ); ?></label><br>
+						<input type="text" class="regular-text" id="eqb-cart-label" name="<?php echo esc_attr( $key ); ?>[cart_label]" value="<?php echo esc_attr( $options['cart_label'] ); ?>">
+					</p>
 					<?php
-					$eqb_colors       = EQB_Settings::default_colors();
-					$color_buy        = isset( $options['color_buy'] ) ? (string) $options['color_buy'] : '';
-					$color_sticky     = isset( $options['color_sticky'] ) ? (string) $options['color_sticky'] : '';
-					$color_buy_swatch = $color_buy ? $color_buy : $eqb_colors['buy'];
+					$eqb_colors          = EQB_Settings::default_colors();
+					$color_buy           = isset( $options['color_buy'] ) ? (string) $options['color_buy'] : '';
+					$color_sticky        = isset( $options['color_sticky'] ) ? (string) $options['color_sticky'] : '';
+					$text_buy            = EQB_Settings::sanitize_text_mode( isset( $options['text_buy'] ) ? $options['text_buy'] : 'light' );
+					$text_sticky         = EQB_Settings::sanitize_text_mode( isset( $options['text_sticky'] ) ? $options['text_sticky'] : 'light' );
+					$color_buy_swatch    = $color_buy ? $color_buy : $eqb_colors['buy'];
 					$color_sticky_swatch = $color_sticky ? $color_sticky : $eqb_colors['sticky'];
 					?>
 					<p style="margin-top:14px;">
@@ -148,13 +173,24 @@ if ( ! function_exists( 'eqb_admin_password_field' ) ) {
 							<button type="button" class="button eqb-color-reset" data-target="eqb-color-buy" data-default="<?php echo esc_attr( $eqb_colors['buy'] ); ?>">
 								<?php esc_html_e( 'Mặc định', 'echbay-quick-buy' ); ?>
 							</button>
+							<span class="eqb-text-mode" role="group" aria-label="<?php esc_attr_e( 'Màu chữ nút Mua ngay', 'echbay-quick-buy' ); ?>">
+								<span class="eqb-text-mode__label"><?php esc_html_e( 'Chữ:', 'echbay-quick-buy' ); ?></span>
+								<label class="eqb-text-mode__option">
+									<input type="radio" name="<?php echo esc_attr( $key ); ?>[text_buy]" value="light" <?php checked( 'light', $text_buy ); ?>>
+									<?php esc_html_e( 'Light', 'echbay-quick-buy' ); ?>
+								</label>
+								<label class="eqb-text-mode__option">
+									<input type="radio" name="<?php echo esc_attr( $key ); ?>[text_buy]" value="dark" <?php checked( 'dark', $text_buy ); ?>>
+									<?php esc_html_e( 'Dark', 'echbay-quick-buy' ); ?>
+								</label>
+							</span>
 						</span>
 					</p>
 					<p class="description">
 						<?php
 						printf(
 							/* translators: 1: start hex, 2: end hex */
-							esc_html__( 'Để trống = gradient mặc định %1$s → %2$s (áp dụng cả nút Mua ngay thường và trên thanh cố định).', 'echbay-quick-buy' ),
+							esc_html__( 'Để trống = gradient mặc định %1$s → %2$s (áp dụng cả nút Mua ngay thường và trên thanh cố định). Light = chữ trắng; Dark = chữ đen (nền sáng).', 'echbay-quick-buy' ),
 							esc_html( $eqb_colors['buy'] ),
 							esc_html( $eqb_colors['buy_end'] )
 						);
@@ -179,13 +215,24 @@ if ( ! function_exists( 'eqb_admin_password_field' ) ) {
 							<button type="button" class="button eqb-color-reset" data-target="eqb-color-sticky" data-default="<?php echo esc_attr( $eqb_colors['sticky'] ); ?>">
 								<?php esc_html_e( 'Mặc định', 'echbay-quick-buy' ); ?>
 							</button>
+							<span class="eqb-text-mode" role="group" aria-label="<?php esc_attr_e( 'Màu chữ vùng Chat / Giỏ', 'echbay-quick-buy' ); ?>">
+								<span class="eqb-text-mode__label"><?php esc_html_e( 'Chữ:', 'echbay-quick-buy' ); ?></span>
+								<label class="eqb-text-mode__option">
+									<input type="radio" name="<?php echo esc_attr( $key ); ?>[text_sticky]" value="light" <?php checked( 'light', $text_sticky ); ?>>
+									<?php esc_html_e( 'Light', 'echbay-quick-buy' ); ?>
+								</label>
+								<label class="eqb-text-mode__option">
+									<input type="radio" name="<?php echo esc_attr( $key ); ?>[text_sticky]" value="dark" <?php checked( 'dark', $text_sticky ); ?>>
+									<?php esc_html_e( 'Dark', 'echbay-quick-buy' ); ?>
+								</label>
+							</span>
 						</span>
 					</p>
 					<p class="description">
 						<?php
 						printf(
 							/* translators: %s: default hex color */
-							esc_html__( 'Để trống = màu mặc định %s.', 'echbay-quick-buy' ),
+							esc_html__( 'Để trống = màu mặc định %s. Light = chữ trắng; Dark = chữ đen (nền sáng).', 'echbay-quick-buy' ),
 							esc_html( $eqb_colors['sticky'] )
 						);
 						?>
